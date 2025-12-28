@@ -1,0 +1,2031 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ama | Data & Technology Operations Leader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-bg: #fafafa;
+        --color-dark: #0d0d0d;
+        --color-gray-100: #f5f5f5;
+        --color-gray-200: #e5e5e5;
+        --color-gray-300: #d4d4d4;
+        --color-gray-500: #737373;
+        --color-gray-700: #404040;
+        --color-accent: #0d0d0d;
+        --color-white: #ffffff;
+
+        --font-display: 'Syne', sans-serif;
+        --font-body: 'DM Sans', sans-serif;
+        --font-mono: 'Space Grotesk', monospace;
+
+        --spacing-xs: 0.5rem;
+        --spacing-sm: 1rem;
+        --spacing-md: 1.5rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 3rem;
+        --spacing-2xl: 4rem;
+        --spacing-3xl: 6rem;
+        --spacing-4xl: 8rem;
+
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-lg: 16px;
+        --radius-xl: 24px;
+        --radius-full: 9999px;
+
+        --transition-fast: 0.15s ease;
+        --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+        --container-max: 1280px;
+        --container-padding: clamp(1rem, 5vw, 3rem);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--color-bg);
+        color: var(--color-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 0 var(--container-padding);
+      }
+
+      /* ============================================
+           HEADER & NAVIGATION
+        ============================================ */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: var(--spacing-md) 0;
+        background: rgba(250, 250, 250, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid transparent;
+        transition: var(--transition-base);
+      }
+
+      header.scrolled {
+        border-bottom-color: var(--color-gray-200);
+      }
+
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-dark);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--color-dark);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-icon svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--color-white);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-lg);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: var(--spacing-lg);
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-gray-700);
+        text-decoration: none;
+        transition: var(--transition-fast);
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--color-dark);
+        transition: var(--transition-base);
+      }
+
+      .nav-links a:hover {
+        color: var(--color-dark);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.75rem 1.5rem;
+        background: var(--color-dark);
+        color: var(--color-white);
+        border: 2px solid var(--color-dark);
+        border-radius: var(--radius-full);
+        text-decoration: none;
+        transition: var(--transition-base);
+      }
+
+      .nav-cta:hover {
+        background: transparent;
+        color: var(--color-dark);
+      }
+
+      .mobile-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+
+      .mobile-toggle span {
+        width: 24px;
+        height: 2px;
+        background: var(--color-dark);
+        transition: var(--transition-base);
+      }
+
+      /* ============================================
+           HERO SECTION
+        ============================================ */
+      .hero {
+        min-height: 100vh;
+        padding-top: calc(80px + var(--spacing-xl));
+        padding-bottom: var(--spacing-xl);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        position: relative;
+        min-height: 60vh;
+      }
+
+      .hero-text {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-text h1 {
+        font-family: var(--font-display);
+        font-size: clamp(4rem, 15vw, 10rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .hero-text h1 span {
+        display: block;
+      }
+
+      .hero-right {
+        position: absolute;
+        right: 0;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-lg);
+        z-index: 3;
+      }
+
+      .hero-image-wrapper {
+        width: 240px;
+        height: 300px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--color-gray-200), var(--color-gray-300));
+      }
+
+      .hero-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition-slow);
+      }
+
+      .hero-image-wrapper:hover img {
+        transform: scale(1.05);
+      }
+
+      .hero-subtitle {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--color-dark);
+        max-width: 200px;
+        text-align: right;
+        line-height: 1.6;
+      }
+
+      .hero-subtitle strong {
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      /* Clients Logos */
+      .clients-section {
+        margin-top: var(--spacing-xl);
+        padding: var(--spacing-md) 0;
+        overflow: hidden;
+      }
+
+      .clients-track {
+        display: flex;
+        gap: var(--spacing-sm);
+        animation: marquee 25s linear infinite;
+      }
+
+      .clients-track:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .client-logo {
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--color-dark);
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background: var(--color-white);
+        border: 1px solid var(--color-gray-200);
+        border-radius: var(--radius-full);
+        transition: var(--transition-fast);
+      }
+
+      .client-logo:hover {
+        border-color: var(--color-dark);
+        background: var(--color-gray-100);
+      }
+
+      .client-logo svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* ============================================
+           SECTION STYLES
+        ============================================ */
+      section {
+        padding: var(--spacing-4xl) 0;
+      }
+
+      .section-label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-gray-500);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: var(--color-gray-100);
+        border-radius: var(--radius-full);
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .section-label::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: var(--color-dark);
+        border-radius: 50%;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: var(--spacing-md);
+      }
+
+      .section-subtitle {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        color: var(--color-gray-500);
+        max-width: 500px;
+        line-height: 1.7;
+      }
+
+      /* ============================================
+           ABOUT SECTION
+        ============================================ */
+      .about {
+        background: var(--color-white);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-3xl);
+        align-items: center;
+        margin-top: var(--spacing-2xl);
+      }
+
+      .about-media {
+        position: relative;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        aspect-ratio: 16/10;
+        background: var(--color-gray-200);
+      }
+
+      .about-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80px;
+        height: 80px;
+        background: var(--color-white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition-base);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .play-button:hover {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+
+      .play-button svg {
+        width: 24px;
+        height: 24px;
+        margin-left: 4px;
+      }
+
+      .about-stats {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xl);
+      }
+
+      .stat-item {
+        padding-bottom: var(--spacing-lg);
+        border-bottom: 1px solid var(--color-gray-200);
+      }
+
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+
+      .stat-number {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 6vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--color-dark);
+      }
+
+      .stat-number span {
+        color: var(--color-gray-500);
+      }
+
+      .stat-label {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--color-gray-500);
+        margin-top: 0.5rem;
+      }
+
+      /* ============================================
+           SERVICES SECTION
+        ============================================ */
+      .services {
+        background: var(--color-bg);
+      }
+
+      .services-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--spacing-xl);
+        align-items: end;
+        margin-bottom: var(--spacing-2xl);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+      }
+
+      .service-card {
+        background: var(--color-white);
+        padding: var(--spacing-xl);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-gray-200);
+        transition: var(--transition-base);
+        display: flex;
+        flex-direction: column;
+        min-height: 280px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--color-dark);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: var(--transition-base);
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .service-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .service-card.featured {
+        background: var(--color-dark);
+        color: var(--color-white);
+      }
+
+      .service-card.featured::before {
+        background: var(--color-white);
+      }
+
+      .service-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .service-card p {
+        font-size: 0.875rem;
+        color: var(--color-gray-500);
+        line-height: 1.7;
+        flex-grow: 1;
+      }
+
+      .service-card.featured p {
+        color: var(--color-gray-300);
+      }
+
+      .service-arrow {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--color-gray-200);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: var(--spacing-md);
+        transition: var(--transition-base);
+        align-self: flex-start;
+      }
+
+      .service-card:hover .service-arrow {
+        background: var(--color-dark);
+        border-color: var(--color-dark);
+      }
+
+      .service-card:hover .service-arrow svg {
+        stroke: var(--color-white);
+      }
+
+      .service-card.featured .service-arrow {
+        border-color: var(--color-gray-700);
+      }
+
+      .service-card.featured .service-arrow svg {
+        stroke: var(--color-white);
+      }
+
+      .service-card.featured:hover .service-arrow {
+        background: var(--color-white);
+      }
+
+      .service-card.featured:hover .service-arrow svg {
+        stroke: var(--color-dark);
+      }
+
+      .btn-outline {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.75rem 1.5rem;
+        background: transparent;
+        color: var(--color-dark);
+        border: 2px solid var(--color-dark);
+        border-radius: var(--radius-full);
+        cursor: pointer;
+        transition: var(--transition-base);
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-outline:hover {
+        background: var(--color-dark);
+        color: var(--color-white);
+      }
+
+      /* ============================================
+           EXPERIENCE SECTION
+        ============================================ */
+      .experience {
+        background: var(--color-white);
+      }
+
+      .experience-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+        margin-bottom: var(--spacing-2xl);
+      }
+
+      .experience-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .experience-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--spacing-lg);
+        padding: var(--spacing-lg) 0;
+        border-bottom: 1px solid var(--color-gray-200);
+        transition: var(--transition-base);
+      }
+
+      .experience-item:hover {
+        padding-left: var(--spacing-md);
+      }
+
+      .experience-item h3 {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .experience-item p {
+        font-size: 0.875rem;
+        color: var(--color-gray-500);
+        line-height: 1.6;
+      }
+
+      .experience-year {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-gray-700);
+        white-space: nowrap;
+      }
+
+      /* ============================================
+           PORTFOLIO SECTION
+        ============================================ */
+      .portfolio {
+        background: var(--color-bg);
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-2xl);
+      }
+
+      .portfolio-item {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        cursor: pointer;
+        background: var(--color-gray-200);
+      }
+
+      .portfolio-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition-slow);
+      }
+
+      .portfolio-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .portfolio-item:nth-child(1) {
+        grid-column: span 5;
+        aspect-ratio: 4/3;
+      }
+
+      .portfolio-item:nth-child(2) {
+        grid-column: span 7;
+        aspect-ratio: 16/9;
+      }
+
+      .portfolio-item:nth-child(3) {
+        grid-column: span 4;
+        aspect-ratio: 1;
+      }
+
+      .portfolio-item:nth-child(4) {
+        grid-column: span 4;
+        aspect-ratio: 1;
+      }
+
+      .portfolio-item:nth-child(5) {
+        grid-column: span 4;
+        aspect-ratio: 1;
+      }
+
+      .portfolio-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+        opacity: 0;
+        transition: var(--transition-base);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: var(--spacing-lg);
+      }
+
+      .portfolio-item:hover .portfolio-overlay {
+        opacity: 1;
+      }
+
+      .portfolio-overlay h4 {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--color-white);
+        margin-bottom: 0.25rem;
+      }
+
+      .portfolio-overlay span {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-gray-300);
+      }
+
+      /* ============================================
+           TESTIMONIAL SECTION
+        ============================================ */
+      .testimonial {
+        background: var(--color-white);
+        text-align: center;
+      }
+
+      .testimonial-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .testimonial-quote {
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--color-dark);
+        margin-bottom: var(--spacing-xl);
+        position: relative;
+      }
+
+      .testimonial-quote::before {
+        content: '"';
+        font-family: var(--font-display);
+        font-size: 4rem;
+        color: var(--color-gray-200);
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .testimonial-author {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .testimonial-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--color-gray-200);
+        overflow: hidden;
+      }
+
+      .testimonial-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .testimonial-name {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .testimonial-role {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-gray-500);
+      }
+
+      /* ============================================
+           CTA SECTION
+        ============================================ */
+      .cta {
+        background: var(--color-dark);
+        color: var(--color-white);
+        padding: var(--spacing-4xl) 0;
+      }
+
+      .cta-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-xl);
+      }
+
+      .cta h2 {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .cta-btn {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 1rem 2rem;
+        background: var(--color-white);
+        color: var(--color-dark);
+        border: none;
+        border-radius: var(--radius-full);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: var(--transition-base);
+        white-space: nowrap;
+      }
+
+      .cta-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+      }
+
+      .cta-btn svg {
+        transition: var(--transition-fast);
+      }
+
+      .cta-btn:hover svg {
+        transform: translateX(4px);
+      }
+
+      /* ============================================
+           FOOTER
+        ============================================ */
+      footer {
+        background: var(--color-dark);
+        color: var(--color-white);
+        padding: var(--spacing-3xl) 0 var(--spacing-lg);
+        border-top: 1px solid var(--color-gray-700);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr repeat(4, 1fr);
+        gap: var(--spacing-xl);
+        margin-bottom: var(--spacing-3xl);
+      }
+
+      .footer-brand p {
+        font-size: 0.875rem;
+        color: var(--color-gray-500);
+        margin-top: var(--spacing-md);
+        max-width: 280px;
+        line-height: 1.7;
+      }
+
+      .footer-social {
+        display: flex;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-lg);
+      }
+
+      .footer-social a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--color-gray-700);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition-base);
+      }
+
+      .footer-social a:hover {
+        background: var(--color-white);
+        border-color: var(--color-white);
+      }
+
+      .footer-social a:hover svg {
+        fill: var(--color-dark);
+      }
+
+      .footer-social svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--color-white);
+      }
+
+      .footer-column h4 {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-gray-500);
+        margin-bottom: var(--spacing-md);
+      }
+
+      .footer-column ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .footer-column a {
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        color: var(--color-gray-300);
+        text-decoration: none;
+        transition: var(--transition-fast);
+      }
+
+      .footer-column a:hover {
+        color: var(--color-white);
+      }
+
+      .footer-bottom {
+        padding-top: var(--spacing-lg);
+        border-top: 1px solid var(--color-gray-700);
+        text-align: center;
+      }
+
+      .footer-bottom p {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-gray-500);
+      }
+
+      /* ============================================
+           MOBILE MENU
+        ============================================ */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 400px;
+        height: 100vh;
+        background: var(--color-white);
+        z-index: 1001;
+        padding: var(--spacing-xl);
+        transition: var(--transition-slow);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mobile-menu.active {
+        right: 0;
+      }
+
+      .mobile-menu-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition-base);
+      }
+
+      .mobile-menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-2xl);
+      }
+
+      .mobile-menu-close {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--color-gray-200);
+        background: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mobile-nav-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+      }
+
+      .mobile-nav-links a {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--color-dark);
+        text-decoration: none;
+        display: block;
+        padding: var(--spacing-sm) 0;
+        border-bottom: 1px solid var(--color-gray-200);
+        transition: var(--transition-fast);
+      }
+
+      .mobile-nav-links a:hover {
+        padding-left: var(--spacing-sm);
+      }
+
+      .mobile-menu-cta {
+        margin-top: auto;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* ============================================
+           ANIMATIONS
+        ============================================ */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ============================================
+           RESPONSIVE STYLES
+        ============================================ */
+      @media (max-width: 1024px) {
+        .hero-right {
+          width: 200px;
+        }
+
+        .hero-image-wrapper {
+          width: 200px;
+          height: 250px;
+        }
+
+        .hero-subtitle {
+          font-size: 0.8rem;
+          max-width: 180px;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-xl);
+        }
+
+        .services-header {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-md);
+        }
+
+        .experience-header {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-md);
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: var(--spacing-xl);
+        }
+
+        .footer-brand {
+          grid-column: span 2;
+        }
+
+        .portfolio-item:nth-child(1),
+        .portfolio-item:nth-child(2) {
+          grid-column: span 6;
+        }
+
+        .portfolio-item:nth-child(3),
+        .portfolio-item:nth-child(4),
+        .portfolio-item:nth-child(5) {
+          grid-column: span 4;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+
+        .mobile-toggle {
+          display: flex;
+        }
+
+        .hero {
+          padding-top: calc(70px + var(--spacing-lg));
+        }
+
+        .hero-content {
+          min-height: auto;
+        }
+
+        .hero-right {
+          position: relative;
+          flex-direction: row;
+          align-items: flex-start;
+          justify-content: space-between;
+          width: 100%;
+          margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-image-wrapper {
+          width: 140px;
+          height: 180px;
+        }
+
+        .hero-subtitle {
+          text-align: left;
+          max-width: 150px;
+        }
+
+        .hero-text h1 {
+          font-size: clamp(3rem, 12vw, 5rem);
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .experience-item {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-xs);
+        }
+
+        .experience-year {
+          order: -1;
+        }
+
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .portfolio-item:nth-child(1),
+        .portfolio-item:nth-child(2),
+        .portfolio-item:nth-child(3),
+        .portfolio-item:nth-child(4),
+        .portfolio-item:nth-child(5) {
+          grid-column: span 1;
+          aspect-ratio: 4/3;
+        }
+
+        .cta-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-lg);
+        }
+
+        .footer-brand {
+          grid-column: span 1;
+        }
+
+        .footer-column {
+          padding-top: var(--spacing-md);
+          border-top: 1px solid var(--color-gray-700);
+        }
+      }
+
+      @media (max-width: 480px) {
+        section {
+          padding: var(--spacing-2xl) 0;
+        }
+
+        .hero-right {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero-image-wrapper {
+          width: 120px;
+          height: 150px;
+        }
+
+        .service-card {
+          padding: var(--spacing-lg);
+          min-height: 240px;
+        }
+
+        .stat-number {
+          font-size: 2.5rem;
+        }
+
+        .cta h2 {
+          font-size: 2rem;
+        }
+      }
+
+      /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+
+      /* Placeholder images styles */
+      .placeholder-img {
+        background: linear-gradient(135deg, var(--color-gray-200) 0%, var(--color-gray-300) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .placeholder-img svg {
+        width: 48px;
+        height: 48px;
+        opacity: 0.3;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="header">
+      <div class="header-inner container">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" />
+              <path
+                d="M2 17L12 22L22 17"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2 12L12 17L22 12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          Ama
+        </a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#experience">Experience</a></li>
+          </ul>
+          <a href="#contact" class="nav-cta">Let's Talk</a>
+        </nav>
+        <button class="mobile-toggle" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-menu">
+      <div class="mobile-menu-header">
+        <a href="#" class="logo">Ama</a>
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="#about" onclick="toggleMobileMenu()">About</a></li>
+        <li><a href="#services" onclick="toggleMobileMenu()">Services</a></li>
+        <li><a href="#portfolio" onclick="toggleMobileMenu()">Portfolio</a></li>
+        <li>
+          <a href="#experience" onclick="toggleMobileMenu()">Experience</a>
+        </li>
+      </ul>
+      <div class="mobile-menu-cta">
+        <a
+          href="#contact"
+          class="nav-cta"
+          style="display: inline-block; width: 100%"
+          onclick="toggleMobileMenu()"
+          >Let's Talk</a
+        >
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-right">
+            <div class="hero-image-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=800&fit=crop&crop=face"
+                alt="Ama - Data & Technology Leader"
+              />
+            </div>
+            <p class="hero-subtitle">
+              <strong>Hi, I'm Ama.</strong> A Data & Tech Leader Creating Intelligent Enterprise
+              Platforms.
+            </p>
+          </div>
+          <div class="hero-text">
+            <h1>
+              <span>Data</span>
+              <span>Leader</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Clients Logos -->
+        <div class="clients-section">
+          <div class="clients-track">
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                />
+              </svg>
+              Google Cloud
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+              Cloudera
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              SAP
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+              </svg>
+              BigQuery
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              Power BI
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+              </svg>
+              Datadog
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                />
+              </svg>
+              Google Cloud
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+              Cloudera
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              SAP
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+              </svg>
+              BigQuery
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              Power BI
+            </div>
+            <div class="client-logo">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+              </svg>
+              Datadog
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">
+          Data architecture has always been more than just a job – it's my passion.
+        </h2>
+        <p class="section-subtitle">
+          I transform complex enterprise systems into streamlined, intelligent platforms that drive
+          real business outcomes.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-media">
+            <img
+              src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=500&fit=crop"
+              alt="Working on data architecture"
+            />
+            <div class="play-button">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5,3 19,12 5,21" />
+              </svg>
+            </div>
+          </div>
+          <div class="about-stats">
+            <div class="stat-item animate-on-scroll">
+              <div class="stat-number">+50<span>TB</span></div>
+              <p class="stat-label">Data Migrated to Cloud Platforms</p>
+            </div>
+            <div class="stat-item animate-on-scroll">
+              <div class="stat-number">+15<span></span></div>
+              <p class="stat-label">Enterprise Systems Architected</p>
+            </div>
+            <div class="stat-item animate-on-scroll">
+              <div class="stat-number">40<span>%</span></div>
+              <p class="stat-label">Average Cost Reduction Achieved</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services-header">
+          <div>
+            <span class="section-label">Services</span>
+            <h2 class="section-title">A comprehensive look at what I offer and how I deliver</h2>
+            <p class="section-subtitle">
+              Strategic solutions across the entire data lifecycle, from architecture to
+              visualization.
+            </p>
+          </div>
+          <a href="#contact" class="btn-outline">Get In Touch</a>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card animate-on-scroll">
+            <h3>Cloud Migration</h3>
+            <p>
+              Strategic migration of enterprise data platforms from legacy systems to modern cloud
+              infrastructure (GCP, AWS, Azure) with minimal disruption.
+            </p>
+            <div class="service-arrow">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="service-card animate-on-scroll">
+            <h3>Data Architecture</h3>
+            <p>
+              Designing scalable data ecosystems with robust governance frameworks, cost attribution
+              models, and multi-tenant environments.
+            </p>
+            <div class="service-arrow">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="service-card featured animate-on-scroll">
+            <h3>DaaS Platform Development</h3>
+            <p>
+              End-to-end Data-as-a-Service solutions enabling self-service analytics for business
+              analysts, data scientists, and ML engineers.
+            </p>
+            <div class="service-arrow">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="service-card animate-on-scroll">
+            <h3>AI Platform Engineering</h3>
+            <p>
+              Building intelligent applications with dual LLM systems, visual collaboration tools,
+              and production-grade AI infrastructure.
+            </p>
+            <div class="service-arrow">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="experience-header">
+          <div>
+            <span class="section-label">Experience</span>
+            <h2 class="section-title">A yearly snapshot of my professional growth</h2>
+          </div>
+          <p class="section-subtitle">
+            An annual summary that encapsulates my journey and development throughout the years.
+          </p>
+        </div>
+
+        <div class="experience-list">
+          <div class="experience-item animate-on-scroll">
+            <div>
+              <h3>Data Operations Lead at Enterprise Corp</h3>
+              <p>
+                Leading DaaS platform migration from Cloudera to Google Cloud Platform, managing
+                multi-tenant environments and implementing comprehensive governance frameworks.
+              </p>
+            </div>
+            <span class="experience-year">2023 - Present</span>
+          </div>
+
+          <div class="experience-item animate-on-scroll">
+            <div>
+              <h3>Senior Data Architect at TechVentures</h3>
+              <p>
+                Architected SAP BW/4HANA integration with BigQuery, achieving 40% cost optimization
+                and accelerated migration timelines.
+              </p>
+            </div>
+            <span class="experience-year">2021 - 2023</span>
+          </div>
+
+          <div class="experience-item animate-on-scroll">
+            <div>
+              <h3>Platform Engineer at DataFlow Inc</h3>
+              <p>
+                Developed Atlas AI assistant application for enterprise knowledge management, built
+                with Python FastAPI and React.
+              </p>
+            </div>
+            <span class="experience-year">2019 - 2021</span>
+          </div>
+
+          <div class="experience-item animate-on-scroll">
+            <div>
+              <h3>Full Stack Developer at InnoSoft</h3>
+              <p>
+                Built procurement visualization platforms and business process automation tools for
+                manufacturing operations.
+              </p>
+            </div>
+            <span class="experience-year">2017 - 2019</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title">Explore my portfolio of innovative solutions</h2>
+        <p class="section-subtitle">
+          A showcase of enterprise platforms, AI applications, and data architectures.
+        </p>
+
+        <div class="portfolio-grid">
+          <div class="portfolio-item animate-on-scroll">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=450&fit=crop"
+              alt="Maya AI Platform"
+            />
+            <div class="portfolio-overlay">
+              <h4>Maya AI Platform</h4>
+              <span>AI Visual Collaboration • Next.js + FastAPI</span>
+            </div>
+          </div>
+
+          <div class="portfolio-item animate-on-scroll">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=450&fit=crop"
+              alt="DaaS Migration Platform"
+            />
+            <div class="portfolio-overlay">
+              <h4>DaaS Migration Platform</h4>
+              <span>Cloud Architecture • GCP + BigQuery</span>
+            </div>
+          </div>
+
+          <div class="portfolio-item animate-on-scroll">
+            <img
+              src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=500&h=500&fit=crop"
+              alt="Atlas Knowledge Assistant"
+            />
+            <div class="portfolio-overlay">
+              <h4>Atlas Knowledge Assistant</h4>
+              <span>Enterprise AI • Python + React</span>
+            </div>
+          </div>
+
+          <div class="portfolio-item animate-on-scroll">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=500&fit=crop"
+              alt="Proci Procurement Dashboard"
+            />
+            <div class="portfolio-overlay">
+              <h4>Proci Procurement Dashboard</h4>
+              <span>Data Visualization • Promise Platform</span>
+            </div>
+          </div>
+
+          <div class="portfolio-item animate-on-scroll">
+            <img
+              src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=500&h=500&fit=crop"
+              alt="SAP BW/4HANA Migration"
+            />
+            <div class="portfolio-overlay">
+              <h4>SAP BW/4HANA Migration</h4>
+              <span>Enterprise Integration • Cost Optimization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial">
+      <div class="container">
+        <div class="testimonial-content animate-on-scroll">
+          <p class="testimonial-quote">
+            Working with Ama transformed our data infrastructure completely. The migration from
+            legacy systems to GCP was seamless, and the governance framework she implemented has
+            become the gold standard across our organization.
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=112&h=112&fit=crop&crop=face"
+                alt="Testimonial author"
+              />
+            </div>
+            <span class="testimonial-name">Director of Technology</span>
+            <span class="testimonial-role">Enterprise Solutions Corp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Let's Connect<br />There</h2>
+          <a href="mailto:hello@ama.com" class="cta-btn">
+            Hire Me Now
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo" style="color: white">
+              <div class="logo-icon" style="background: white">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  style="fill: #0d0d0d"
+                >
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" />
+                  <path
+                    d="M2 17L12 22L22 17"
+                    stroke="#0D0D0D"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M2 12L12 17L22 12"
+                    stroke="#0D0D0D"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              Ama
+            </a>
+            <p>
+              Transforming enterprise data architectures into intelligent, scalable platforms that
+              drive business value.
+            </p>
+            <div class="footer-social">
+              <a href="#" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="GitHub">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="Email">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#experience">Experience</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Cloud Migration</a></li>
+              <li><a href="#">Data Architecture</a></li>
+              <li><a href="#">DaaS Platforms</a></li>
+              <li><a href="#">AI Engineering</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:hello@ama.com">hello@ama.com</a></li>
+              <li><a href="#">Jakarta, Indonesia</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Case Studies</a></li>
+              <li><a href="#">Resume</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2025 Ama. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      function toggleMobileMenu() {
+        document.querySelector('.mobile-menu').classList.toggle('active');
+        document.querySelector('.mobile-menu-overlay').classList.toggle('active');
+        document.body.style.overflow = document
+          .querySelector('.mobile-menu')
+          .classList.contains('active')
+          ? 'hidden'
+          : '';
+      }
+
+      // Header Scroll Effect
+      const header = document.getElementById('header');
+      let lastScroll = 0;
+
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Intersection Observer for Animations
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Smooth Scroll for Navigation Links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
+          }
+        });
+      });
+
+      // Counter Animation for Stats
+      function animateCounter(element, target, suffix = '') {
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            element.textContent = target + suffix;
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(current) + suffix;
+          }
+        }, 30);
+      }
+
+      // Initialize counters when visible
+      const statObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const statNumber = entry.target.querySelector('.stat-number');
+              if (statNumber && !statNumber.dataset.animated) {
+                statNumber.dataset.animated = 'true';
+                // Animation handled by CSS, this is for future enhancement
+              }
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      document.querySelectorAll('.stat-item').forEach((el) => {
+        statObserver.observe(el);
+      });
+    </script>
+  </body>
+</html>
